@@ -2,10 +2,10 @@
     "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
     "meta": {
         "version": "PTDL_v2",
-        "update_url": "https://raw.githubusercontent.com/evlaar-online/aioegg-staging/main/egg-ga-rust-2.2-staging.json"
+        "update_url": "https://raw.githubusercontent.com/evlaar-online/evlaar-rust-staging/main/egg-ga-rust-2.2-staging.json"
     },
     "exported_at": "2025-11-07T00:18:01-07:00",
-    "name": "GA Rust 2.2 Staging",
+    "name": "Evlaar Rust 2.2 Staging",
     "author": "support@pterodactyl.io",
     "description": "Staging egg and image. Do not assign this to a live server. The only aim in Rust is to survive. To do this you will need to overcome struggles such as hunger, thirst and cold. Build a fire. Build a shelter. Kill animals for meat. Protect yourself from other players, and kill them for meat. Create alliances with other players and form a town. Do whatever it takes to survive.",
     "features": [
