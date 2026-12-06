@@ -13,6 +13,8 @@ const oxidePath = "/js/sections/update_oxide.js";
 const carbonPath = "/js/sections/update_carbon.js";
 const extensionPath = "/js/sections/extension_download.js";
 const procPath = "/js/utils/proc.js";
+const splashPath = "/js/screens/splash_screen.js";
+const endScreenPath = "/js/screens/end_screen.js";
 const { spawn } = require("child_process");
 
 const originalRequire = Module.prototype.require;
@@ -155,6 +157,8 @@ Module.prototype.require = function(id) {
 			if (resolved === carbonPath) return carbonFacade;
 			if (resolved === extensionPath) return extensionFacade;
 			if (resolved === procPath) return { spawnStreaming };
+			if (resolved === splashPath) return { splash() {} };
+			if (resolved === endScreenPath) return { endScreen() {} };
 		} catch (err) {}
 	}
 	return originalRequire.apply(this, arguments);
