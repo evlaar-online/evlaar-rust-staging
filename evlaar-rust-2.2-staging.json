@@ -2,21 +2,20 @@
     "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
     "meta": {
         "version": "PTDL_v2",
-        "update_url": "https://raw.githubusercontent.com/evlaar-online/aioegg/master/egg-ga-rust-2.2.json"
+        "update_url": "https://raw.githubusercontent.com/evlaar-online/evlaar-rust-staging/main/evlaar-rust-2.2-staging.json"
     },
     "exported_at": "2025-11-07T00:18:01-07:00",
-    "name": "GA Rust 2.2",
+    "name": "Evlaar Rust 2.2 Staging",
     "author": "support@pterodactyl.io",
-    "description": "The only aim in Rust is to survive. To do this you will need to overcome struggles such as hunger, thirst and cold. Build a fire. Build a shelter. Kill animals for meat. Protect yourself from other players, and kill them for meat. Create alliances with other players and form a town. Do whatever it takes to survive.",
+    "description": "Staging build. Do not assign this to a live server. The only aim in Rust is to survive. To do this you will need to overcome struggles such as hunger, thirst and cold. Build a fire. Build a shelter. Kill animals for meat. Protect yourself from other players, and kill them for meat. Create alliances with other players and form a town. Do whatever it takes to survive.",
     "features": [
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io/evlaar-online/aioegg:production": "ghcr.io/evlaar-online/aioegg:production",
-        "ghcr.io/evlaar-online/aioegg-staging:staging": "ghcr.io/evlaar-online/aioegg-staging:staging"
+        "ghcr.io/evlaar-online/evlaar-rust-staging:staging": "ghcr.io/evlaar-online/evlaar-rust-staging:staging"
     },
     "file_denylist": [],
-    "startup": "( chmod 755 RustDedicated bin/linux-x64/RustDedicated 2>/dev/null || true ); ./RustDedicated -batchmode -nographics $( fw=$(printf '%s' \"${FRAMEWORK}\" | tr '[:upper:]' '[:lower:]'); case \"$fw\" in oxide*) printf %s \"+oxide.directory \\\"oxide\\\"\" ;; vanilla) ;; *) printf %s \"-carbon.rootdir \\\"carbon\\\"\" ;; esac ) +server.port {{SERVER_PORT}} +server.queryport {{QUERY_PORT}} +server.identity \"{{SERVER_IDENTITY}}\" +server.gamemode \"{{GAMEMODE}}\" +rcon.port {{RCON_PORT}} +rcon.ip 0.0.0.0 +rcon.web true +server.hostname \\\"{{HOSTNAME}}\\\" +server.description \\\"{{DESCRIPTION}}\\\" +server.url \"{{SERVER_URL}}\" +server.headerimage \"{{SERVER_IMG}}\" +server.logoimage \"{{SERVER_LOGO}}\" +server.maxplayers {{MAX_PLAYERS}} +rcon.password \"{{RCON_PASS}}\" +server.saveinterval {{SAVEINTERVAL}} +app.port {{APP_PORT}} $( [ -z \"${MAP_URL}\" ] && printf %s \"+server.worldsize \\\"{{WORLD_SIZE}}\\\" +server.seed \\\"{{WORLD_SEED}}\\\"\" || printf %s \"+server.levelurl \\\"${MAP_URL}\\\"\" ) $( [ -n \"{{APP_PUBLIC_IP}}\" ] && printf %s \"+app.publicip \\\"{{APP_PUBLIC_IP}}\\\"\" ) $( [ -n \"{{SERVER_TAGS}}\" ] && printf %s \"+server.tags \\\"{{SERVER_TAGS}}\\\"\" ) $( d=\"${LOG_FILE:-logs/$(date +%Y-%m-%d-%H%M).log}\"; mkdir -p \"$(dirname \"$d\")\" ) -logfile \"${LOG_FILE:-logs/$(date +%Y-%m-%d-%H%M).log}\" {{ADDITIONAL_ARGS}}",
+    "startup": "( chmod 755 RustDedicated bin/linux-x64/RustDedicated 2>/dev/null || true ); ./RustDedicated -batchmode -nographics $( fw=$(printf '%s' \"${FRAMEWORK}\" | tr '[:upper:]' '[:lower:]'); case \"$fw\" in oxide*) printf %s \"+oxide.directory \\\"oxide\\\"\" ;; vanilla) ;; *) printf %s \"-carbon.rootdir \\\"carbon\\\"\" ;; esac ) +server.port {{SERVER_PORT}} +server.queryport {{QUERY_PORT}} +server.identity \"{{SERVER_IDENTITY}}\" +server.gamemode \"{{GAMEMODE}}\" +rcon.port {{RCON_PORT}} +rcon.ip 0.0.0.0 +rcon.web true +server.hostname \\\"{{HOSTNAME}}\\\" +server.description \\\"{{DESCRIPTION}}\\\" +server.url \"{{SERVER_URL}}\" +server.headerimage \"{{SERVER_IMG}}\" +server.logoimage \"{{SERVER_LOGO}}\" +server.maxplayers {{MAX_PLAYERS}} +rcon.password \"{{RCON_PASS}}\" +server.saveinterval {{SAVEINTERVAL}} +app.port {{APP_PORT}} $( [ -z \"${MAP_URL}\" ] && printf %s \"+server.worldsize \\\"{{WORLD_SIZE}}\\\" +server.seed \\\"{{WORLD_SEED}}\\\"\" || printf %s \"+server.levelurl \\\"${MAP_URL}\\\"\" ) $( [ -n \"{{APP_PUBLIC_IP}}\" ] && printf %s \"+app.publicip \\\"{{APP_PUBLIC_IP}}\\\"\" ) $( [ -n \"{{SERVER_TAGS}}\" ] && printf %s \"+server.tags \\\"{{SERVER_TAGS}}\\\"\" ) -logfile - {{ADDITIONAL_ARGS}}",
     "config": {
         "files": "{}",
         "startup": "{\r\n    \"done\": \"Server startup complete\"\r\n}",
@@ -333,7 +332,7 @@
         },
         {
             "name": "Log File Location",
-            "description": "Choose a location to log your console outputs. Leave blank to disable.",
+            "description": "Timestamped copy of the panel console. The live console is not timestamped. Leave blank to disable. A $(date +...) token in the path is expanded once when the container starts.",
             "env_variable": "LOG_FILE",
             "default_value": "logs/$(date +%Y-%m-%d-%H%M).log",
             "user_viewable": true,
@@ -343,7 +342,7 @@
         },
         {
             "name": "Debug Mode",
-            "description": "Do you want to enable the egg's debug mode?",
+            "description": "Do you want to enable debug mode?",
             "env_variable": "EGG_DEBUG",
             "default_value": "0",
             "user_viewable": true,

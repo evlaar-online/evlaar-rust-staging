@@ -401,14 +401,14 @@ assert.match(wrapper, /ensureDedicatedExecutables\(fs\)/);
 assert.match(wrapper, /closeSocketQuietly\(socket\)/);
 assert.match(wrapper, /if \(!line \|\| hasLogTimestamp\(line\)\) continue;/);
 
-const egg = JSON.parse(fs.readFileSync("./egg-ga-rust-2.2-staging.json", "utf8"));
-assert.strictEqual(egg.name, "GA Rust 2.2 Staging");
+const egg = JSON.parse(fs.readFileSync("./evlaar-rust-2.2-staging.json", "utf8"));
+assert.strictEqual(egg.name, "Evlaar Rust 2.2 Staging");
 assert.strictEqual(
 	egg.meta.update_url,
-	"https://raw.githubusercontent.com/evlaar-online/aioegg-staging/main/egg-ga-rust-2.2-staging.json"
+	"https://raw.githubusercontent.com/evlaar-online/evlaar-rust-staging/main/evlaar-rust-2.2-staging.json"
 );
-assert.deepStrictEqual(Object.keys(egg.docker_images), ["ghcr.io/evlaar-online/aioegg-staging:staging"]);
-assert.strictEqual(egg.docker_images["ghcr.io/evlaar-online/aioegg-staging:staging"], "ghcr.io/evlaar-online/aioegg-staging:staging");
+assert.deepStrictEqual(Object.keys(egg.docker_images), ["ghcr.io/evlaar-online/evlaar-rust-staging:staging"]);
+assert.strictEqual(egg.docker_images["ghcr.io/evlaar-online/evlaar-rust-staging:staging"], "ghcr.io/evlaar-online/evlaar-rust-staging:staging");
 assert.match(egg.startup, /tr '\[:upper:\]' '\[:lower:\]'/);
 assert.match(egg.startup, /^\( chmod 755 RustDedicated bin\/linux-x64\/RustDedicated/);
 assert.doesNotMatch(egg.startup, /MODDING_ROOT/);
@@ -422,23 +422,23 @@ assert.match(egg.scripts.installation.script, /new-engine/);
 assert.doesNotMatch(egg.startup, /LOG_FILE/);
 assert.doesNotMatch(egg.startup, /-logfile \/dev\/null/);
 
-const liveEgg = JSON.parse(fs.readFileSync("./egg-ga-rust-2.2.json", "utf8"));
+const liveEgg = JSON.parse(fs.readFileSync("./evlaar-rust-2.2.json", "utf8"));
 assert.match(liveEgg.startup, /tr '\[:upper:\]' '\[:lower:\]'/);
 assert.doesNotMatch(liveEgg.startup, /MODDING_ROOT/);
 assert.strictEqual(liveEgg.variables.find((variable) => variable.env_variable === "MODDING_ROOT"), undefined);
 assert.match(liveEgg.startup, /-logfile "\$\{LOG_FILE/);
 const liveEngine = liveEgg.variables.find((variable) => variable.env_variable === "ENGINE");
 assert.strictEqual(liveEngine.default_value, "unity");
-assert.strictEqual(liveEgg.name, "GA Rust 2.2");
+assert.strictEqual(liveEgg.name, "Evlaar Rust 2.2");
 assert.deepStrictEqual(Object.keys(liveEgg.docker_images), [
-	"ghcr.io/evlaar-online/aioegg:production",
-	"ghcr.io/evlaar-online/aioegg-staging:staging"
+	"ghcr.io/evlaar-online/evlaar-rust:production",
+	"ghcr.io/evlaar-online/evlaar-rust-staging:staging"
 ]);
 assert.doesNotMatch(liveEgg.startup, /-logfile \/dev\/null/);
 
 const workflow = fs.readFileSync("./.github/workflows/publish.yml", "utf8");
-assert.match(workflow, /aioegg-staging:staging/);
-assert.doesNotMatch(workflow, /aioegg:production/);
+assert.match(workflow, /evlaar-rust-staging:staging/);
+assert.doesNotMatch(workflow, /:production/);
 
 // RCON close/error only schedule reconnects; they never terminate the wrapper.
 const rconLifecycle = wrapper.slice(
