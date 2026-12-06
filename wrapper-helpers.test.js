@@ -401,12 +401,13 @@ assert.match(wrapper, /ensureDedicatedExecutables\(fs\)/);
 assert.match(wrapper, /closeSocketQuietly\(socket\)/);
 assert.match(wrapper, /if \(!line \|\| hasLogTimestamp\(line\)\) continue;/);
 
-const egg = JSON.parse(fs.readFileSync("./egg-ga-rust-2.2-staging.json", "utf8"));
+const egg = JSON.parse(fs.readFileSync("./evlaar-rust-2.2-staging.json", "utf8"));
 assert.strictEqual(egg.name, "Evlaar Rust 2.2 Staging");
 assert.strictEqual(
 	egg.meta.update_url,
-	"https://raw.githubusercontent.com/evlaar-online/evlaar-rust-staging/main/egg-ga-rust-2.2-staging.json"
+	"https://raw.githubusercontent.com/evlaar-online/evlaar-rust-staging/main/evlaar-rust-2.2-staging.json"
 );
+assert.doesNotMatch(JSON.stringify(egg), /\bga\b/i);
 assert.deepStrictEqual(Object.keys(egg.docker_images), ["ghcr.io/evlaar-online/evlaar-rust-staging:staging"]);
 assert.strictEqual(egg.docker_images["ghcr.io/evlaar-online/evlaar-rust-staging:staging"], "ghcr.io/evlaar-online/evlaar-rust-staging:staging");
 assert.match(egg.startup, /tr '\[:upper:\]' '\[:lower:\]'/);
@@ -422,7 +423,7 @@ assert.match(egg.scripts.installation.script, /new-engine/);
 assert.doesNotMatch(egg.startup, /LOG_FILE/);
 assert.doesNotMatch(egg.startup, /-logfile \/dev\/null/);
 
-const liveEgg = JSON.parse(fs.readFileSync("./egg-ga-rust-2.2.json", "utf8"));
+const liveEgg = JSON.parse(fs.readFileSync("./evlaar-rust-2.2.json", "utf8"));
 assert.match(liveEgg.startup, /tr '\[:upper:\]' '\[:lower:\]'/);
 assert.doesNotMatch(liveEgg.startup, /MODDING_ROOT/);
 assert.strictEqual(liveEgg.variables.find((variable) => variable.env_variable === "MODDING_ROOT"), undefined);
@@ -430,6 +431,11 @@ assert.match(liveEgg.startup, /-logfile "\$\{LOG_FILE/);
 const liveEngine = liveEgg.variables.find((variable) => variable.env_variable === "ENGINE");
 assert.strictEqual(liveEngine.default_value, "unity");
 assert.strictEqual(liveEgg.name, "Evlaar Rust 2.2");
+assert.strictEqual(
+	liveEgg.meta.update_url,
+	"https://raw.githubusercontent.com/evlaar-online/evlaar-rust/master/evlaar-rust-2.2.json"
+);
+assert.doesNotMatch(JSON.stringify(liveEgg), /\bga\b/i);
 assert.deepStrictEqual(Object.keys(liveEgg.docker_images), [
 	"ghcr.io/evlaar-online/evlaar-rust:production",
 	"ghcr.io/evlaar-online/evlaar-rust-staging:staging"
