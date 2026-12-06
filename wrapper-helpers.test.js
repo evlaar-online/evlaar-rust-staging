@@ -280,7 +280,13 @@ assert.deepStrictEqual(ensureDedicatedExecutables({
 	accessSync() {},
 	chmodSync(file) { if (file === "RustDedicated") throw new Error("eperm"); }
 }, ["RustDedicated", "runds.sh"]), ["runds.sh"]);
-assert.deepStrictEqual(DEDICATED_EXECUTABLES, ["RustDedicated", "runds.sh", "bin/linux-x64/RustDedicated"]);
+assert.deepStrictEqual(DEDICATED_EXECUTABLES, [
+	"RustDedicated",
+	"runds.sh",
+	"bin/linux-x64/RustDedicated",
+	"bin/linux-x64/ferrite-mapgen",
+	"bin/linux-x64/ferrite-cli"
+]);
 
 const carbonQuit = "[e] Quitting so the server starts again with Carbon (-carbon.noquit to carry on without it).";
 assert.strictEqual(carbonRestartRequested(carbonQuit), true);
@@ -419,6 +425,8 @@ assert.strictEqual(gameEngine.default_value, "unity");
 assert.match(gameEngine.rules, /^required\|in:unity,ferrite$/);
 assert.doesNotMatch(gameEngine.rules, /regex:/);
 assert.match(egg.scripts.installation.script, /new-engine/);
+assert.match(egg.scripts.installation.script, /chmod 755 \/mnt\/server\/bin\/linux-x64\/ferrite-mapgen/);
+assert.match(egg.scripts.installation.script, /chmod 755 \/mnt\/server\/bin\/linux-x64\/ferrite-cli/);
 assert.doesNotMatch(egg.startup, /LOG_FILE/);
 assert.doesNotMatch(egg.startup, /-logfile \/dev\/null/);
 
@@ -435,6 +443,8 @@ assert.deepStrictEqual(Object.keys(liveEgg.docker_images), [
 	"ghcr.io/evlaar-online/aioegg-staging:staging"
 ]);
 assert.doesNotMatch(liveEgg.startup, /-logfile \/dev\/null/);
+assert.match(liveEgg.scripts.installation.script, /chmod 755 \/mnt\/server\/bin\/linux-x64\/ferrite-mapgen/);
+assert.match(liveEgg.scripts.installation.script, /chmod 755 \/mnt\/server\/bin\/linux-x64\/ferrite-cli/);
 
 const workflow = fs.readFileSync("./.github/workflows/publish.yml", "utf8");
 assert.match(workflow, /aioegg-staging:staging/);
