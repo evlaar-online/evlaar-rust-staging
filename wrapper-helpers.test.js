@@ -459,6 +459,8 @@ assert.match(egg.startup, /^\( chmod 755 RustDedicated bin\/linux-x64\/RustDedic
 assert.doesNotMatch(egg.startup, /MODDING_ROOT/);
 assert.strictEqual(egg.variables.find((variable) => variable.env_variable === "MODDING_ROOT"), undefined);
 assert.match(egg.startup, /-logfile - /);
+const hostname = egg.variables.find((variable) => variable.env_variable === "HOSTNAME");
+assert.strictEqual(hostname.rules, "required|string|max:100");
 const gameEngine = egg.variables.find((variable) => variable.env_variable === "ENGINE");
 assert.strictEqual(gameEngine.default_value, "unity");
 assert.match(gameEngine.rules, /^required\|in:unity,ferrite$/);
@@ -472,6 +474,8 @@ assert.match(liveEgg.startup, /tr '\[:upper:\]' '\[:lower:\]'/);
 assert.doesNotMatch(liveEgg.startup, /MODDING_ROOT/);
 assert.strictEqual(liveEgg.variables.find((variable) => variable.env_variable === "MODDING_ROOT"), undefined);
 assert.match(liveEgg.startup, /-logfile "\$\{LOG_FILE/);
+const liveHostname = liveEgg.variables.find((variable) => variable.env_variable === "HOSTNAME");
+assert.strictEqual(liveHostname.rules, "required|string|max:100");
 const liveEngine = liveEgg.variables.find((variable) => variable.env_variable === "ENGINE");
 assert.strictEqual(liveEngine.default_value, "unity");
 assert.strictEqual(liveEgg.name, "Evlaar Rust 2.2");
