@@ -334,7 +334,12 @@ for (const eggName of eggs) {
 	assert.match(version.description, /Ignored when Game Engine is Ferrite/);
 
 	const startup = egg.startup;
-	assert.match(startup, /^\( chmod 755 RustDedicated bin\/linux-x64\/RustDedicated/);
+	if (eggName === "evlaar-rust-2.3.json") {
+		assert.match(startup, /^\.\/RustDedicated /);
+		assert.doesNotMatch(startup, /^\( chmod /);
+	} else {
+		assert.match(startup, /^\( chmod 755 RustDedicated bin\/linux-x64\/RustDedicated/);
+	}
 	assert.doesNotMatch(startup, /MODDING_ROOT/);
 	assert.match(startup, /tr '\[:upper:\]' '\[:lower:\]'/);
 	const ferriteStartup = expandStartup(startup, { FRAMEWORK: "OXIDE" });

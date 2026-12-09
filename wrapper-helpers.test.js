@@ -457,10 +457,16 @@ assert.match(wrapper, /closeSocketQuietly\(socket\)/);
 assert.match(wrapper, /createBootLineCondenser\(/);
 assert.match(wrapper, /if \(!line \|\| hasLogTimestamp\(line\)\) continue;/);
 
-const egg = JSON.parse(fs.readFileSync("./evlaar-rust-2.2-staging.json", "utf8"));
-assert.strictEqual(egg.name, "Evlaar Rust 2.2 Staging");
+const egg = JSON.parse(fs.readFileSync("./evlaar-rust-2.3-staging.json", "utf8"));
+assert.strictEqual(egg.name, "Evlaar Rust 2.3 Staging");
 assert.strictEqual(
 	egg.meta.update_url,
+	"https://raw.githubusercontent.com/evlaar-online/evlaar-rust-staging/main/evlaar-rust-2.3-staging.json"
+);
+const previousEgg = JSON.parse(fs.readFileSync("./evlaar-rust-2.2-staging.json", "utf8"));
+assert.strictEqual(previousEgg.name, "Evlaar Rust 2.2 Staging");
+assert.strictEqual(
+	previousEgg.meta.update_url,
 	"https://raw.githubusercontent.com/evlaar-online/evlaar-rust-staging/main/evlaar-rust-2.2-staging.json"
 );
 assert.doesNotMatch(JSON.stringify(egg), /\bga\b/i);
@@ -506,6 +512,16 @@ assert.strictEqual(
 	liveEgg.meta.update_url,
 	"https://raw.githubusercontent.com/evlaar-online/evlaar-rust/master/evlaar-rust-2.2.json"
 );
+const currentLiveEgg = JSON.parse(fs.readFileSync("./evlaar-rust-2.3.json", "utf8"));
+assert.strictEqual(currentLiveEgg.name, "Evlaar Rust 2.3");
+assert.strictEqual(
+	currentLiveEgg.meta.update_url,
+	"https://raw.githubusercontent.com/evlaar-online/evlaar-rust/master/evlaar-rust-2.3.json"
+);
+assert.match(currentLiveEgg.startup, /^\.\/RustDedicated /);
+assert.doesNotMatch(currentLiveEgg.startup, /^\( chmod /);
+assert.strictEqual(portDefault(currentLiveEgg, "QUERY_PORT"), "28017");
+assert.match(currentLiveEgg.scripts.installation.script, /chmod 755 \/mnt\/server\/bin\/linux-x64\/ferrite-mapgen/);
 assert.doesNotMatch(JSON.stringify(liveEgg), /\bga\b/i);
 assert.deepStrictEqual(Object.keys(liveEgg.docker_images), [
 	"ghcr.io/evlaar-online/evlaar-rust:production",
