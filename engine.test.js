@@ -427,6 +427,7 @@ assert.match(preload, /procPath/);
 assert.match(preload, /createDownloadConsole/);
 assert.match(preload, /downloadConsole\.tick/);
 assert.match(preload, /isDownloadCommand/);
+assert.match(preload, /restoreGameExecutables\(\)/);
 assert.match(preload, /installOxideZip/);
 assert.match(preload, /Downloading and overwriting the installed files/);
 assert.match(preload, /Overwrote Ferrite Oxide/);
